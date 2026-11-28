@@ -2,9 +2,9 @@
 
 PlayStation 2 版《ちょびっツ ～ちぃだけのヒト～》（日版 `SLPM-65255`）的简体中文文本汉化工程：译文、构建器、差分补丁与补丁器。
 
-[项目主页](https://whitsats.github.io/chobits-ps2-zh/) · [最新发布](https://github.com/whitsats/chobits-ps2-zh/releases/latest) · [GBA 同作汉化](https://github.com/whitsats/chobits-gba-zh)
+[项目主页](https://whitsats.github.io/chobits-ps2-zh/) · [最新发布](https://github.com/whitsats/chobits-ps2-zh/releases/latest) · [PS2 → WebGAL / Android 移植](https://github.com/whitsats/chobits-ps2-port)（[图文页](https://whitsats.github.io/chobits-ps2-port/)） · [GBA 同作汉化](https://github.com/whitsats/chobits-gba-zh)（[图文页](https://whitsats.github.io/chobits-gba-zh/)）
 
-本仓库只包含 **PS2 汉化**工程。同一份译文衍生的 WebGAL / Android 移植是另一个独立工程，其代码、素材与站点不在本仓库；因此 `docs/HANDOFF.md`（汉化期间的逆向交接记录）里指向移植文档的链接（如 `webgal-port.md`）在这里不可用。
+本仓库只包含 **PS2 汉化**工程。同一份译文衍生的 WebGAL / Android 移植已拆分至独立仓库 [whitsats/chobits-ps2-port](https://github.com/whitsats/chobits-ps2-port)（[项目页](https://whitsats.github.io/chobits-ps2-port/)），其代码、素材与站点不放在本仓库；因此 `docs/HANDOFF.md`（汉化期间的逆向交接记录）里指向移植文档的链接（如 `webgal-port.md`）请在移植仓库查看。
 
 本仓库不提供日版 ISO、从盘内提取的素材、存档或成品 ISO。打补丁需要自己合法持有的日版原盘。
 
