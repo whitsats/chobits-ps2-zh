@@ -1,0 +1,13 @@
+# 原版镜像与本地工作区：不入库
+/local/
+/*.iso
+/*.nrg
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 其他工程（GBA / WebGAL / Android 移植）不随本仓库发布
+/gba/
+/port/

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PS2《人形电脑天使心》（ちょびっツ ～ちぃだけのヒト～，SLPM-65255）简体中文汉化：13,012 条文本、1,257 个字模，技术记录、实机截图与不含 ISO 的 xdelta 补丁包。">
+<title>人形电脑天使心｜PS2 简体中文汉化</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbf6f1;
+  --card: #fffdf9;
+  --ink: #2a2320;
+  --muted: #6a5f58;
+  --line: #e6dbcf;
+  --accent: #9c3f56;
+  --accent-dark: #7a2c3f;
+  --wash: #f7ebe5;
+  --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.85 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-dark); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, dl, dd, table { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.35; }
+.wrap { width: min(100% - 48px, 1080px); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -5rem; padding: .5rem 1rem; background: var(--paper); }
+.skip:focus { top: 1rem; }
+
+/* 页眉 */
+.mast {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px 32px; padding: 26px 0 14px; border-bottom: 2px solid var(--ink);
+}
+.brand { font: 24px/1.2 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+.brand small { display: block; font: 12px/1.6 var(--sans); color: var(--muted); letter-spacing: .18em; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+/* 首屏 */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 412px); gap: 30px clamp(32px, 6vw, 72px); align-items: start; padding: 54px 0 46px; }
+.eyebrow { font-size: .78rem; letter-spacing: .22em; color: var(--accent-dark); text-transform: uppercase; margin-bottom: 18px; }
+h1 { font-size: clamp(2.7rem, 7.2vw, 4.6rem); line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
+h1 .jp { display: block; margin-top: 14px; font-size: clamp(1.05rem, 2.2vw, 1.35rem); letter-spacing: .12em; color: var(--muted); font-weight: 400; }
+.lead { max-width: 36em; margin-top: 22px; font-size: 1.05rem; }
+.lead b { color: var(--accent-dark); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 28px; }
+.button {
+  display: inline-block; padding: .55em 1.15em; background: var(--accent); color: #fff;
+  text-decoration: none; font-size: .95rem; border: 1px solid var(--accent);
+}
+.button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.button.ghost { background: transparent; color: var(--accent-dark); }
+.button.ghost:hover { background: var(--wash); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 24px; color: var(--muted); font-size: .82rem; }
+.meta span::before { content: "·"; margin-right: 8px; color: var(--line); }
+.meta span:first-child::before { content: ""; margin: 0; }
+
+.screen {
+  background: var(--card); padding: 10px; border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -30px rgba(42, 35, 32, .55);
+}
+.screen img { width: 100%; border: 1px solid #2a2320; }
+.hero figure figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+
+/* 通用区间 */
+.section { padding: 44px 0 46px; border-bottom: 1px solid var(--line); }
+.kicker { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+.kicker .no { font: 13px/1 var(--mono); color: var(--accent-dark); letter-spacing: .1em; padding-top: 4px; }
+.kicker h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.kicker p { margin-left: auto; color: var(--muted); font-size: .86rem; text-align: right; }
+
+/* 作品介绍 */
+.about { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); gap: 28px 48px; align-items: start; }
+.about h3 { font-size: 1.2rem; margin-bottom: .55em; }
+.about p { font-size: 1rem; }
+.about p + p { margin-top: .85em; }
+.about .aside-note { color: var(--muted); font-size: .88rem; margin-top: 14px; }
+.facts-card { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+.facts-card h3 { font-size: .8rem; letter-spacing: .12em; color: var(--muted); font-family: var(--sans); margin-bottom: 12px; }
+.facts-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; font-size: .86rem; }
+.facts-card dt { color: var(--muted); white-space: nowrap; }
+.facts-card dd { margin: 0; }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 32px; }
+.work { border-top: 2px solid var(--ink); padding-top: 14px; }
+.work h3 { font-size: 1.04rem; }
+.work h3 span { display: block; font: 11px/1.9 var(--mono); letter-spacing: .14em; color: var(--accent-dark); }
+.work p { font-size: .9rem; color: var(--muted); margin-top: .45em; }
+.work p b { color: var(--ink); font-weight: 600; }
+.src { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); font: 12px/1.9 var(--mono); color: var(--muted); }
+.src b { color: var(--ink); font-weight: 600; letter-spacing: .04em; }
+.src a { color: var(--accent-dark); }
+
+/* 下载 */
+.download { background: var(--wash); border: 1px solid var(--line); padding: 26px 28px; }
+.download h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
+.cols p { font-size: .92rem; }
+.cols .step { font: 12px/1 var(--mono); color: var(--accent-dark); letter-spacing: .12em; display: block; margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: .8rem; letter-spacing: .06em; color: var(--muted); }
+td code, p code, li code { font: .86em/1.5 var(--mono); background: rgba(42,35,32,.06); padding: .12em .4em; word-break: break-all; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); }
+.table-wrap th:first-child, .table-wrap td:first-child { white-space: nowrap; }
+.note { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; color: var(--muted); font-size: .9rem; margin-top: 16px; }
+
+/* 截图 */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.gallery figure { margin: 0; }
+.gallery .screen { padding: 8px; }
+.gallery figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.gallery figcaption b { display: block; color: var(--ink); font-weight: 600; font-size: .86rem; }
+
+/* 技术记录 */
+.tech { display: grid; gap: 0; }
+.entry { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 40px; padding: 26px 0; border-top: 1px solid var(--line); }
+.entry:first-child { border-top: 0; padding-top: 4px; }
+.entry h3 { font-size: 1.1rem; }
+.entry h3 span { display: block; font: 12px/1.8 var(--mono); color: var(--accent-dark); letter-spacing: .1em; margin-bottom: 4px; }
+.entry p + p { margin-top: .7em; }
+.entry ul { margin: .5em 0 0; padding-left: 1.2em; }
+.entry li { margin: .2em 0; }
+.entry .facts { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
+.entry .facts span { font-size: .76rem; border: 1px solid var(--line); background: var(--card); padding: .15em .55em; color: var(--muted); }
+
+/* 验收状态 */
+.status { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px 44px; align-items: start; }
+.status h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.status ul { margin: 0; padding-left: 1.2em; font-size: .92rem; }
+.status li { margin: .3em 0; }
+.big { font: 600 2.1rem/1.1 var(--serif); color: var(--accent-dark); }
+.status .score { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+.status .score dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: .88rem; margin-top: 8px; }
+.status .score dt { color: var(--muted); }
+.status .score dd { margin: 0; text-align: right; }
+
+/* 版本 */
+.log { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 22px; font-size: .9rem; }
+.log dt { font: 12px/1.9 var(--mono); color: var(--accent-dark); }
+.log dd { margin: 0; color: var(--muted); }
+.log dd b { color: var(--ink); font-weight: 600; }
+
+/* 页脚 */
+.foot { padding: 34px 0 46px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 20px 40px; font-size: .84rem; color: var(--muted); }
+.foot p + p { margin-top: .6em; }
+.foot .fine { font-size: .78rem; }
+.foot nav { justify-content: flex-end; align-content: start; }
+.foot nav a { font-size: .84rem; }
+
+@media (max-width: 900px) {
+  .hero, .status, .foot, .about { grid-template-columns: 1fr; }
+  .works { grid-template-columns: 1fr 1fr; }
+  .hero .cover { order: -1; max-width: 460px; }
+  .cols, .gallery { grid-template-columns: 1fr 1fr; }
+  .entry { grid-template-columns: 1fr; gap: 8px; }
+  .kicker p { display: none; }
+  .foot nav { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .cols, .gallery, .works { grid-template-columns: 1fr; }
+  .wrap { width: min(100% - 32px, 1080px); }
+  .mast { flex-direction: column; gap: 10px; }
+  .download { padding: 20px; }
+  .log { grid-template-columns: 70px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="wrap mast">
+  <a class="brand" href="./">人形电脑天使心<small>CHOBITS · PS2 汉化</small></a>
+  <nav aria-label="页面导航">
+    <a href="#about">作品</a>
+    <a href="#download">下载补丁</a>
+    <a href="#shots">实机画面</a>
+    <a href="#tech">技术记录</a>
+    <a href="#status">验收与边界</a>
+    <a href="https://github.com/whitsats/chobits-ps2-zh">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">PlayStation 2 · 简体中文文本汉化 v1.0</p>
+      <h1>人形电脑天使心<span class="jp">ちょびっツ ～ちぃだけのヒト～</span></h1>
+      <p class="lead">
+        2003 年 Broccoli 在 PS2 上发行的《Chobits》，在 2026 年 11 月被整部译成简体中文：
+        <b>13,012 条</b>剧本、铭牌、菜单与奖励文本，<b>1,257 个字模</b>写回原盘字库。
+        补丁以 xdelta 差分发布，<b>不包含 ISO</b>；用自己合法持有的日版原盘打上补丁即可游玩。
+      </p>
+      <div class="links">
+        <a class="button" href="https://github.com/whitsats/chobits-ps2-zh/releases/latest">下载汉化包</a>
+        <a class="button ghost" href="#tech">看汉化怎么做</a>
+      </div>
+      <p class="meta">
+        <span>补丁 684,179 字节</span>
+        <span>原盘 2,204,073,984 字节</span>
+        <span>Windows 一键补丁器</span>
+        <span>也可用通用 xdelta3</span>
+      </p>
+    </div>
+    <figure class="cover">
+      <div class="screen"><img src="images/opening.png" alt="汉化后的开场对话：板桥站台，字幕为「是电脑……我还是头一回见到实物」" width="640" height="480"></div>
+      <figcaption>第一天 · 板桥站台（PCSX2 实机截图，未修饰）</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap section" id="about">
+    <div class="kicker">
+      <span class="no">01</span>
+      <h2>作品介绍</h2>
+      <p>漫画 · 动画 · 这一作 PS2 游戏</p>
+    </div>
+    <div class="about">
+      <div>
+        <h3>一个落榜生，和一台从垃圾堆里捡来的人型电脑</h3>
+        <p>北海道来的<b>本须和秀树</b>没考上大学，留在东京一边打工一边准备重考。他穷得买不起人型电脑「Persocom」，却在回家路上的垃圾堆里捡到一台：没有系统、只会发出「唧」这一个音。他把机器抱回家，取名「唧」，从开关机、穿衣、认字开始，一点点教她认识这个世界。</p>
+        <p>唧学得很快，也越来越不像一台机器。与此同时，关于「Chobits」——传说中不需要外部设备、能自己思考的人型电脑——的线索逐渐浮出水面。新保与丝茉茉、国分寺稔与柚姬、日比谷小姐，几组人与电脑的关系把故事从日常恋爱推向「记忆、身体与爱」的追问。标题「ちぃだけのヒト」的意思是「只属于唧的人」。</p>
+        <p class="aside-note">PS2 版由 Affect 开发、Broccoli 发行，2003 年 5 月 15 日发售，6,800 日元，类型是恋爱模拟冒险。全程语音，剧情走向接近动画版，另有换装、周计划与房间互动等养成玩法。本站汉化的正是这一作。</p>
+      </div>
+      <aside class="facts-card">
+        <h3>作品档案</h3>
+        <dl>
+          <dt>原作</dt><dd>CLAMP</dd>
+          <dt>漫画连载</dt><dd>讲谈社《周刊 Young Magazine》2000–2002，全 8 卷 88 话</dd>
+          <dt>动画</dt><dd>Madhouse 制作，2002-04-02 – 09-24，全 26 话</dd>
+          <dt>PS2 游戏</dt><dd>Affect 开发，Broccoli 2003-05-15 发行</dd>
+          <dt>日版盘号</dt><dd><code>SLPM-65255</code>（NTSC-J，6,800 円）</dd>
+          <dt>本作汉化</dt><dd>纯文本 + 自建简体字库</dd>
+        </dl>
+      </aside>
+    </div>
+    <div class="works">
+      <div class="work">
+        <h3><span>MANGA · 2000–2002</span>漫画</h3>
+        <p>CLAMP 作画，全 8 卷 88 话。从四格节奏的日常喜剧起手，越往后越安静：唧的来历、芙蕾雅留下的空白、日比谷小姐的选择，都在最后几卷收拢。</p>
+      </div>
+      <div class="work">
+        <h3><span>ANIME · 2002</span>动画</h3>
+        <p>Madhouse 制作，浅香守生监督，田中理惠配唧、杉田智和配秀树。全 26 话，其中两话为总集篇；片头曲是 Round Table 的《Let Me Be With You》。</p>
+      </div>
+      <div class="work">
+        <h3><span>GAME · 2003</span>PS2 游戏</h3>
+        <p>文字冒险 + 养成：<b>剧情对话</b>按日期推进，房间里有 <b>8 图标行动栏</b>，每周排<b>周计划</b>决定外出与打工，打工的<b>老虎机</b>按连消结算奖金。本站汉化覆盖的就是这些文本。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="download">
+    <div class="kicker">
+      <span class="no">02</span>
+      <h2>汉化范围与打补丁</h2>
+      <p>汉化包不含 ISO，也不含存档</p>
+    </div>
+    <div class="download">
+      <div class="cols">
+        <div>
+          <span class="step">方式 A · 推荐</span>
+          <h3>一键补丁器</h3>
+          <p>解压汉化包，双击 <code>Chobits-PS2-Patcher.exe</code>，选中日版原盘。程序校验原盘 SHA-256、写入补丁、再校验成品，原盘不会被修改。</p>
+        </div>
+        <div>
+          <span class="step">方式 B · 命令行</span>
+          <h3>Python 脚本</h3>
+          <p><code>python patcher.py &lt;原盘.iso&gt;</code><br>只用标准库，跨平台；补丁放在同目录即可自动找到。</p>
+        </div>
+        <div>
+          <span class="step">方式 C · 通用工具</span>
+          <h3>xdelta3 / Delta Patcher</h3>
+          <p>补丁是标准 RFC 3284 VCDIFF，可直接用通用工具打到标准 2,204,073,984 字节的 ISO 上。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文件</th><th>用途</th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td>干净日版 ISO</td><td>打补丁的输入（需自备）</td><td><code>de49178e…70438545</code></td></tr>
+            <tr><td>v1.0 xdelta</td><td>差分补丁，684,179 B</td><td><code>77e382f8…eb85f8c</code></td></tr>
+            <tr><td>v1.0 发布包 zip</td><td>补丁器 exe + 补丁 + 说明，13,519,818 B</td><td><code>d46dd704…4e554a7c4</code></td></tr>
+            <tr><td>打完补丁的 ISO</td><td>成品校验值（PCSX2 CRC <code>6407E798</code>）</td><td><code>07c9eec7…f4536c3f</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">补丁器识别两种原盘：标准 ISO 9660 镜像（2,204,073,984 B），以及带 156 字节 <code>NER5</code> 尾标的镜像（2,204,074,140 B，会自动剥离尾标）。原盘哈希不符时拒绝写入。记忆卡正式存档可继承日版；因为 ELF 校验码变成 <code>6407E798</code>，PCSX2 即时存档不能跨版本混用。</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="shots">
+    <div class="kicker">
+      <span class="no">03</span>
+      <h2>实机画面</h2>
+      <p>全部截自打补丁后的成品 ISO（PCSX2）</p>
+    </div>
+    <div class="gallery">
+      <figure>
+        <div class="screen"><img src="images/opening.png" alt="开场对话：板桥站台，秀树与唧，字幕为「是电脑……我还是头一回见到实物」" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>开场剧情</b>第一天板桥站台，13,012 条剧本全部中文。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/room.png" alt="房间自由模式：8 个图标行动栏，描述栏为「准备食物点心。」" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>房间自由模式</b>8 图标行动栏与描述栏、金钱显示。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/system.png" alt="绿色铅笔系统菜单：属性数值 / 系统设置 / 记忆卡 (PS2) / 退出游戏" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>系统菜单</b>属性数值、系统设置、记忆卡、退出游戏。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/load.png" alt="读档界面，提示「请选择插槽。」" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>读档</b>「请选择插槽。」与记忆卡空间提示。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/menu.png" alt="标题菜单：新游戏 / 继续 / 设置" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>标题菜单</b>新游戏、继续、设置三行全中文。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/slot.png" alt="周计划老虎机 4 连消除结算：丝茉茉说「太棒了！4连消除奖励 100元！」" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>周计划老虎机</b>4 连消除奖励；卡片图标仍是日版贴图（见边界）。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/nameplate.png" alt="人名铭牌显示「齐玛」与「狄塔」，对话为中文" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>人名铭牌</b>「齐玛」「狄塔」等统一译名，铭牌修掉 NUL 截断。</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/touch.png" alt="第一天夜里按下唧的电源开关，字幕为「我会好好用你的。」" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>电源开关剧情</b>第一天夜，「我会好好用你的。」</figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="images/title.png" alt="冷启动时的发行商 Broccoli 绿色标识画面" width="640" height="480" loading="lazy"></div>
+        <figcaption><b>冷启动</b>发行商标识贴图按约定保持原样。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="tech">
+    <div class="kicker">
+      <span class="no">04</span>
+      <h2>汉化过程技术记录</h2>
+      <p>从 Elf 字符串定位到逐条实机核对</p>
+    </div>
+    <div class="tech">
+      <article class="entry">
+        <h3><span>01 / 文本</span>先确认槽位，再决定怎么写</h3>
+        <div>
+          <p>上游英化工程给出的 <code>tran_script.json</code> 有 13,011 条候选区间。把它与本地日版 ELF 的字节逐条比对：绝大多数按 Shift-JIS 解码后与原日文逐字相同，另有 70 条使用自定义字符或占位符、10 条与索引不符。真正要改的是主程序 <code>SLPM_652.55</code> 里这些固定长度的槽位，而不是另开文本文件。</p>
+          <p>v1.0 补上了原清单遗漏的 7 连消除奖励槽位（<code>001e6c40</code>），总覆盖 <b>13,012 / 13,012</b>；同时修掉 4 连消除开头残留的促音（<code>001e6ba0</code>），并清掉译文里剩下的假名、长音符、中点与「円」，构建时用 <code>--verify-complete</code> 严格校验。</p>
+          <div class="facts"><span>13,011 条上游候选</span><span>13,012 条写入</span><span>70 条自定义编码</span><span>10 条索引不符</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/HANDOFF.md">docs/HANDOFF.md</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/plans/2026-11-20-chobits-localization-port.md">立项取证</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/script/extract.py">tools/script/extract.py</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/script/finalize_ps2_translations.py">finalize_ps2_translations.py</a></p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>02 / 字库</span>引擎只认盘内那 144 字节一格的字模</h3>
+        <div>
+          <p>原版字库在 ELF 内按每格 144 字节、24×12 像素、4bpp 存储，引擎按双字节码位直接索引。所以不能外挂字体，只能往原字库里写字形：v1.0 一共替换 <b>1,257 个字模</b>，简体字形用 Noto Sans SC 光栅化，字重 450，写进原盘里未被占用的双字节码位。</p>
+          <p>早期样盘曾出现「槽位在其他资产或动态生成文本里也被使用」的隐患，因此每个新码位都先确认没有别的引用；字模替换后逐格重新解码核对，避免出现半个字或笔画被截断。</p>
+          <div class="facts"><span>1,257 个字模</span><span>24×12 / 144 B 一格</span><span>4bpp</span><span>字重 450</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/ps2/font.py">tools/ps2/font.py</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/HANDOFF.md">docs/HANDOFF.md</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/evidence/gameplay.md">docs/evidence/gameplay.md</a></p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>03 / 注入</span>文本之外，还有几处引擎边界</h3>
+        <div>
+          <p>整个汉化只改 ELF 的文本与字库区，实际变更 <b>513,687 字节</b>。其中有两类不是「翻译」而是「引擎边界」的问题：8 个相邻人名铭牌原本用全角空格补尾，C 字符串会越过边界串到下一个名字，改成 <code>\x00</code> 补尾后才稳定；记忆卡剩余空间那句里的 ASCII <code>xxx</code> 是运行期替换的占位符，必须原样保留，否则偶数填充会错位或吃掉字模。</p>
+          <p>写入按原盘格式就地完成：槽位长度不变、控制符不回退，改的只有 ELF（LBA 1011，共 3,318,972 字节）里的文本与字库区，其余扇区原样复制。</p>
+          <div class="facts"><span>ELF 变更 513,687 B</span><span>ELF 3,318,972 B</span><span>8 个铭牌改 NUL 补尾</span><span>保留 xxx 占位符</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/ps2/build.py">tools/ps2/build.py</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/quality/build-report-v1.0.json">构建报告</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/CHANGELOG.md">dist/CHANGELOG.md</a></p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>04 / 构建</span>可复现的构建，和不用装 xdelta3 的补丁</h3>
+        <div>
+          <p>构建器从日版原盘、抽取清单与译文生成成品 ISO，并输出逐条报告。相同输入的两次冷启动构建<b>逐字节一致</b>，成品 SHA-256 固定为 <code>07c9eec7…</code>。把成品与原盘直接做差分，差异集中在 ELF 所在的第一个 8 MiB 窗口，于是有了差分补丁这条路。</p>
+          <p>仓库里自带一个纯 Python 的 RFC 3284 VCDIFF 编码器/解码器，生成的 <b>684,179 字节</b> 补丁能被通用 xdelta3 读取；补丁器则在输入、输出两侧各校验一次 SHA-256，并处理 Nero 的 156 字节尾标。整个发布包由脚本打包，校验清单随包发布。</p>
+          <div class="facts"><span>双次构建逐字节一致</span><span>差异集中在首个 8 MiB</span><span>xdelta 684,179 B</span><span>双端哈希校验</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/ps2/xdelta.py">tools/ps2/xdelta.py</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/tools/ps2/package_release.py">tools/ps2/package_release.py</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/SHA256SUMS">dist/SHA256SUMS</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/patcher/README.md">patcher/README.md</a></p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><span>05 / 验收</span>冷启动跑一遍，把修复点逐个点出来</h3>
+        <div>
+          <p>验收在 PCSX2 上做：PINE 接口发按键、ViGEmBus 虚拟手柄、冷启动跑完标题、新游戏、开场、第一天夜间房间与系统菜单，共留 15 张里程碑截图。每一项修复都单独复现：4 连消除开头不再出现「グ」、7 连消除奖励第一次真正触发、NUL 铭牌显示「店长」「齐玛」「狄塔」、第 7714 行的破折号边界正常。</p>
+          <p>验收记录连同 ISO 大小、双端 SHA-256、PCSX2 校验码一起写进仓库里的 JSON，站上的数字都能对上它。</p>
+          <div class="facts"><span>PCSX2 + PINE</span><span>冷启动通关式走查</span><span>15 张里程碑截图</span><span>4 项修复实测</span></div>
+          <p class="src"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/docs/quality/verification-v1.0.json">docs/quality/verification-v1.0.json</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/CHANGELOG.md">dist/CHANGELOG.md</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="status">
+    <div class="kicker">
+      <span class="no">05</span>
+      <h2>验收状态与已知边界</h2>
+      <p>数字来自仓库内的验收 JSON 与发布清单</p>
+    </div>
+    <div class="status">
+      <div>
+        <h3>已验证</h3>
+        <ul>
+          <li>冷启动 → 标题 → 新游戏 → 开场（板桥站台、姓名输入、秋叶原、垃圾堆、开关机）→ 第一天夜间房间 → 8 图标行动栏 → 系统菜单。</li>
+          <li>读档界面、记忆卡提示、属性数值页与系统设置页全中文。</li>
+          <li>周计划老虎机 4 连与 7 连奖励文本实机触发；金钱累加正常。</li>
+          <li>人名铭牌 NUL 截断修复后显示正常；第 7714 行破折号边界正常。</li>
+          <li>两次构建逐字节一致；补丁打回原盘得到的 ISO 与成品同哈希。</li>
+        </ul>
+        <h3 style="margin-top:22px">刻意不做 / 未覆盖</h3>
+        <ul>
+          <li>原版 TIM2 内嵌贴图文字（标题字样、周计划卡片图标、日记本按钮）不替换。</li>
+          <li>片头与过场视频不重压、不注入中文字幕。</li>
+          <li>记忆卡 BIOS 档案名保留日文串，保证日版 BIOS 下读写安全。</li>
+          <li>13,012 条文本的写入由构建器逐条校验，但全剧本中后期分支未做逐条实机遍历；画面走查集中在开场、房间、系统菜单、周计划与老虎机。</li>
+        </ul>
+      </div>
+      <div class="score">
+        <p class="big">13,012 / 13,012</p>
+        <p style="color:var(--muted);font-size:.88rem">文本槽位覆盖，构建时严格校验</p>
+        <dl>
+          <dt>字模替换</dt><dd>1,257 格</dd>
+          <dt>ELF 变更</dt><dd>513,687 B</dd>
+          <dt>成品 ISO</dt><dd>2,204,073,984 B</dd>
+          <dt>差分补丁</dt><dd>684,179 B</dd>
+          <dt>构建复现</dt><dd>逐字节一致</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="log">
+    <div class="kicker">
+      <span class="no">06</span>
+      <h2>版本记录</h2>
+      <p>2026-11-28 封版 v1.0</p>
+    </div>
+    <dl class="log">
+      <dt>v1.0</dt><dd><b>首个正式版</b>：13,012 条文本全覆盖（补入 7 连消除奖励槽位）、修复 4 连消除开头假名、清零全盘假名残留、统一术语；修掉 8 个铭牌 NUL 截断；双次构建逐字节一致；发布 xdelta 补丁与一键补丁器。</dd>
+    </dl>
+    <p class="src" style="max-width:none"><b>原始记录</b>　<a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/CHANGELOG.md">dist/CHANGELOG.md</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/README.md">dist/README.md</a> · <a href="https://github.com/whitsats/chobits-ps2-zh/blob/master/dist/SHA256SUMS">SHA256SUMS</a></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div>
+    <p><b>版权与授权。</b>本补丁不含游戏 ISO，仅以差分形式发布；请使用自己合法拥有的日版原盘打补丁，支持正版。日文原版文本、字模、贴图与影片的版权归原著作权人所有，本项目只做汉化替换。</p>
+    <p>本仓库只包含 PS2 汉化工程；WebGAL / Android 移植是另一个独立工程，不在本仓库发布。</p>
+    <p class="fine">仅供学习交流。页面截图均为打补丁后的 PCSX2 画面。</p>
+  </div>
+  <nav aria-label="相关链接">
+    <a href="https://github.com/whitsats/chobits-ps2-zh">源代码仓库</a>
+    <a href="https://github.com/whitsats/chobits-ps2-zh/releases/latest">最新 Release</a>
+    <a href="https://github.com/whitsats/chobits-gba-zh">同作 GBA 汉化</a>
+    <a href="https://github.com/whitsats/is-pure-zh">同作者的 I"s Pure PS2 汉化</a>
+  </nav>
+</footer>
+</body>
+</html>

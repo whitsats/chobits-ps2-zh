@@ -1,0 +1,65 @@
+{
+  "release_version": "v1.0-ps2-text-only",
+  "target_iso": "local/ps2/SLPM-65255-zh-final.iso",
+  "source_iso_sha256": "de49178e857ad18bc285a836d937c2a6c860daef6249f2dd607554cd70438545",
+  "iso_sha256": "07c9eec7a9d75784247e046ed2312aa474ec0e00d9f61f9310bb6e40f4536c3f",
+  "iso_size_bytes": 2204073984,
+  "game_crc": "6407e798",
+  "game_title": "ちょびっツ ～ちぃだけのヒト～",
+  "scope": "Text-only PS2 localization (dialogue, UI menus, nameplates, slot machine bonuses, custom SJIS font). Original TIM2 textures, video streams, and PS2 BIOS save header retained.",
+  "build_stats": {
+    "text_rows": 13012,
+    "verified_slots": 12932,
+    "custom_encoding_slots": 70,
+    "index_mismatch_slots": 10,
+    "nul_terminated_slots": 8,
+    "replaced_font_cells": 1257,
+    "font_weight": 450,
+    "changed_elf_bytes": 513687,
+    "verify_complete": true,
+    "reproducible_dual_build": true
+  },
+  "release_artifacts": {
+    "xdelta_patch": "dist/chobits-ps2-zh-hans-v1.0.xdelta",
+    "release_zip": "dist/chobits-ps2-zh-hans-v1.0.zip",
+    "patcher_script": "patcher/patcher.py",
+    "patcher_exe": "local/dist/Chobits-PS2-Patcher.exe",
+    "supported_sources": [
+      "Standard ISO 9660 (2,204,073,984 B)",
+      "Nero NER5 NRG/ISO with 156B footer (2,204,074,140 B)"
+    ]
+  },
+  "runtime_verification": {
+    "emulator": "PCSX2 (PINE 28011 + ViGEmBus DualShock2)",
+    "cold_boot_verified": true,
+    "cold_boot_milestones": [
+      "Title screen (0x0 -> Start -> New Game / Data Load / Option)",
+      "Opening sequence (Itabashi Station monologue -> Name Entry OK -> Akihabara -> Garbage pile R1 zoom -> Switch touch -> Chi awakening)",
+      "Day 1 Night Room Free Mode -> 8-icon Action Bar -> Green Pencil System/Parameter menu"
+    ],
+    "fix_checks": [
+      "Leading kana fixed on 4-match bonus (0x1e6ba0: '太棒了！ / 4连消除奖励 100元！')",
+      "Previously omitted 7-match bonus added and triggered live (0x1e6c40: '哇啊！简直难以置信！ / 7连消除奖励 3000元！')",
+      "NUL-terminated speaker nameplates live verified ('店长', '齐玛', '狄塔')",
+      "Line 7714 Shift-JIS boundary fixed live ('欸——！我吗？真的假的！？ / 是这样吗——？？？')"
+    ]
+  },
+  "milestone_screenshots": [
+    {"filename": "v1_01_cold_title.png", "content": "Cold boot Chobits TV Press START screen."},
+    {"filename": "v1_02_main_menu.png", "content": "Title Main Menu (New Game / Continue / Option)."},
+    {"filename": "v1_03_data_load.png", "content": "Data Load screen ('请选择插槽。')."},
+    {"filename": "v1_04_option_menu.png", "content": "Option menu with full Chinese UI & help bar."},
+    {"filename": "v1_05_cold_opening_dialogue.png", "content": "Cold boot New Game Day 1 Itabashi dialogue ('是电脑……我还是头一回见到实物')."},
+    {"filename": "v1_06_switch_touch.png", "content": "Day 1 Night switch touch cutscene ('我会好好用你的。')."},
+    {"filename": "v1_07_room_8icon_bar.png", "content": "Native Room Free Mode 8-icon bar ('准备食物点心。')."},
+    {"filename": "v1_08_room_pencil_desc.png", "content": "Room Green Pencil icon tooltip ('查看角色数值、保存数据、进行各项环境设定。')."},
+    {"filename": "v1_09_system_save_menu.png", "content": "Green Pencil submenu ('属性数值 / 系统设置 / 记忆卡 (PS2) / 退出游戏')."},
+    {"filename": "v1_10_parameter_ui.png", "content": "Parameter stats screen with Chinese labels."},
+    {"filename": "v1_11_nameplate_store_manager.png", "content": "Store manager nameplate ('店长' NUL-terminated) & dialogue."},
+    {"filename": "v1_12_nameplate_zima.png", "content": "Unified terms & nameplate ('齐玛' + '狄塔')."},
+    {"filename": "v1_13_fixed_7714.png", "content": "Line 7714 em-dash replacement live verification."},
+    {"filename": "v1_14_slot_4match_fixed.png", "content": "Weekly Slot 4-match clean bonus ('太棒了！ / 4连消除奖励 100元！', no leading グ)."},
+    {"filename": "v1_15_slot_7match_added.png", "content": "Weekly Slot 7-match added bonus ('哇啊！简直难以置信！ / 7连消除奖励 3000元！')."}
+  ],
+  "verification_status": "V1_0_RELEASE_VERIFIED"
+}
